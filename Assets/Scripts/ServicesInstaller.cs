@@ -10,7 +10,11 @@ public class ServicesInstaller : MonoInstaller
     
     public override void InstallBindings()
     {
+#if UNITY_STANDALONE_WIN
         InputBase input = Container.InstantiatePrefabForComponent<InputBase>(inputPC);
+#elif UNITY_ANDROID || UNITY_IOS
+        InputBase input = Container.InstantiatePrefabForComponent<InputBase>(inputMobile);
+#endif
         Container.Bind<InputBase>().FromInstance(input).AsSingle();
 
         Container.Bind<Attributes>().AsSingle();

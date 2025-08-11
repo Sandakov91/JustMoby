@@ -24,6 +24,7 @@ public class AttributeUpgraderWindowUI : MyMono
     {
         attributeUpgraderWindowUI = this;
         attributeUpgraders = GetComponentsInChildren<AttributeUpgraderUI>().ToList();
+        attributeUpgraders.ForEach(a => a.CreateIndicators());
         gameObject.SetActive(false);
     }
 
@@ -31,6 +32,7 @@ public class AttributeUpgraderWindowUI : MyMono
     {
         AvailableUpgradesAmount = attributes.AvailableUpgradesAmount;
         UpdateText();
+        UpdateButtons();
     }
 
     public void RemoveAvailableUpgradesAmount()
@@ -58,6 +60,7 @@ public class AttributeUpgraderWindowUI : MyMono
         attributeUpgraders.ForEach(a => a.UpgradeIndicatorHolder.CancelPending());
         UpdateText();
     }
-    
+    public void UpdateButtons() => attributeUpgraders.ForEach(a => a.UpdateButtonStatus());
+
     private void UpdateText() => upgradesAmount.text = AvailableUpgradesAmount.ToString();
 }

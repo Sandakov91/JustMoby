@@ -9,6 +9,8 @@ public class UpgradeIndicatorHolderUI : MyMono
     private List<UpgradeIndicatorUI> upgradeIndicators = new List<UpgradeIndicatorUI>();
     public int ActiveUpgradesAmount { get; private set; }
     public int PendingUpgradesAmount { get; private set; }
+
+    public bool IsFull => ActiveUpgradesAmount + PendingUpgradesAmount >= upgradeIndicators.Count;
     
     public void CreateIndicators(int amount)
     {
@@ -20,7 +22,7 @@ public class UpgradeIndicatorHolderUI : MyMono
 
     public void AddPendingUpgrade()
     {
-        if (ActiveUpgradesAmount + PendingUpgradesAmount < upgradeIndicators.Count)
+        if (!IsFull)
         {
             PendingUpgradesAmount++;
             UpdateVisual();

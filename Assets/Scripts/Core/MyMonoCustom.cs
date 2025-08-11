@@ -1,27 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
-public class MyMono : MonoBehaviour
+public partial class MyMono : MonoBehaviour
 {
-    ///////// Rigidbody  ////////
-    
-    private Rigidbody __rigidbody;
-    private bool __rigidbodyLoaded;
-
-    public Rigidbody _rigidbody {   
-        get
-        {
-            if (!__rigidbodyLoaded)
-            {
-                __rigidbodyLoaded = true;
-                __rigidbody = GetComponentInChildren(typeof(Rigidbody), true) as Rigidbody;
-            }
-            
-            return __rigidbody;
-        }
-    }
-    
     ///////// Character  ////////
     
     protected static Character _character;
@@ -40,5 +23,15 @@ public class MyMono : MonoBehaviour
     {
         get => _attributeUpgraderWindowUI;
         protected set => _attributeUpgraderWindowUI = value;
+    }
+    
+    ///////// MobileInputWindowUI  ////////
+    
+    protected static MobileInputWindowUI _mobileInputWindowUI;
+
+    public static MobileInputWindowUI mobileInputWindowUI
+    {
+        get => _mobileInputWindowUI;
+        protected set => _mobileInputWindowUI = value;
     }
 }

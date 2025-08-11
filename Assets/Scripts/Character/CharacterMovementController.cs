@@ -6,9 +6,8 @@ using Zenject;
 
 public class CharacterMovementController : MyMono
 {
-    [SerializeField] private float rotationSpeed;
-    
     private float moveSpeed;
+    private float rotationSpeed;
     private Vector3 targetDirection;
     private InputBase input;
     private Attributes attributes;
@@ -23,6 +22,7 @@ public class CharacterMovementController : MyMono
     private void Start()
     {
         UpdateSpeed();
+        rotationSpeed = attributes.baseAttributeSettings.characterRotationSpeed;
         attributes.OnAttirbutesChange += UpdateSpeed;
     }
 

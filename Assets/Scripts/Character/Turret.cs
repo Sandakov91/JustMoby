@@ -8,9 +8,12 @@ public class Turret : MyMono
 {
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Bullet bulletPrefab;
-    [SerializeField] private float bulletSpeed;
-
+    
+    private float bulletSpeed;
+    private float reloadTime;
+    private float reloadTimer;
     private float bulletDamage;
+    private bool canShoot;
     private InputBase input;
     private Attributes attributes;
     
@@ -24,18 +27,41 @@ public class Turret : MyMono
     private void Start()
     {
         UpdateDamage();
+        canShoot = true;
+        bulletSpeed = attributes.baseAttributeSettings.bulletSpeed;
+        reloadTime = attributes.baseAttributeSettings.turretReloadTime;
         input.OnAttack += LaunchBullet;
         attributes.OnAttirbutesChange += UpdateDamage;
     }
 
+    private void Update()
+    {
+        UpdateTimer();
+    }
+
     private void LaunchBullet()
     {
-        Bullet bullet = Instantiate(bulletPrefab, spawnPoint.position, Quaternion.identity, null);
-        bullet.Launch(input.RotationAxis.Vector2ToVector3(), bulletSpeed, bulletDamage);
+        if (canShoot)
+        {
+            Bullet bullet = Instantiate(bulletPrefab, spawnPoint.position, Quaternion.identity, null);
+            bullet.Launch(transform.forward, bulletSpeed, bulletDamage);
+            canShoot = false;
+            reloadTimer = reloadTime;
+        }
     }
     
     private void UpdateDamage()
     {
         bulletDamage = attributes.GetAttributeValue(AttributeID.Damage);
+    }
+
+    private void UpdateTimer()
+    {
+        if (reloadTimer > 0)
+        {
+            reloadTimer -= Time.deltaTime;
+            canShoot = reloadTimer <= 0;
+        }
+        
     }
 }

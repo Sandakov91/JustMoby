@@ -22,17 +22,9 @@ public class AttributeUpgraderUI : MyMono
     {
         attributes = _attributes;
     }
-
-    private void Start()
+    public void UpdateButtonStatus()
     {
-        CreateIndicators();
-        upgradeButton.onClick.AddListener(() => upgradeIndicatorHolder.AddPendingUpgrade());
-        upgradeButton.onClick.AddListener(() => attributeUpgraderWindowUI.RemoveAvailableUpgradesAmount());
-    }
-
-    private void Update()
-    {
-        upgradeButton.interactable = attributeUpgraderWindowUI.AvailableUpgradesAmount > 0;
+        upgradeButton.interactable = attributeUpgraderWindowUI.AvailableUpgradesAmount > 0 && !upgradeIndicatorHolder.IsFull;
     }
 
     public void SetUpgradeLevel(int level)
@@ -41,10 +33,13 @@ public class AttributeUpgraderUI : MyMono
         upgradableAttribute.upgradesAmount = upgradeIndicatorHolder.ActiveUpgradesAmount;
     }
 
-    private void CreateIndicators()
+    public void CreateIndicators()
     {
         UpgradableAttribute upgradableAttribute = attributes.GetAttribute(attributeID);
         attributeName.text = attributeID.ToString();
         upgradeIndicatorHolder.CreateIndicators(upgradableAttribute.settings.maxUpgradesAmount);
+        upgradeButton.onClick.AddListener(() => upgradeIndicatorHolder.AddPendingUpgrade());
+        upgradeButton.onClick.AddListener(() => attributeUpgraderWindowUI.RemoveAvailableUpgradesAmount());
+        upgradeButton.onClick.AddListener(() => attributeUpgraderWindowUI.UpdateButtons());
     }
 }

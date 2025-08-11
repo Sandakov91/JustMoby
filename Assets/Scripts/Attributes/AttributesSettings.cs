@@ -8,9 +8,10 @@ using Zenject;
 public class AttributesSettingsInstaller : ScriptableObjectInstaller<AttributesSettingsInstaller>
 {
      public UpgradableAttributeSettings upgradableAttributesSettings;
-     
+     public BaseAttributeSettings baseAttributesSettings;
      public override void InstallBindings()
      {
           Container.Bind<UpgradableAttributeSettings>().FromInstance(upgradableAttributesSettings).AsSingle();
+          Container.Bind<BaseAttributeSettings>().FromInstance(baseAttributesSettings).AsSingle();
      }
 }

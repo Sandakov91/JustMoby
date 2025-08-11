@@ -26,3 +26,7 @@ MonoBehaviour:
       baseValue: 1
       bonusForUpgrade: 0.5
       maxUpgradesAmount: 10
+  baseAttributesSettings:
+    characterRotationSpeed: 0.1
+    bulletSpeed: 12
+    turretReloadTime: 0.3
