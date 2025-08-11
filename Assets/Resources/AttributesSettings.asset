@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94e392feebd3e294f917c5ab648f247e, type: 3}
+  m_Name: AttributesSettings
+  m_EditorClassIdentifier: 
+  upgradableAttributesSettings:
+    settings:
+    - attributeID: 0
+      baseValue: 4
+      bonusForUpgrade: 0.3
+      maxUpgradesAmount: 10
+    - attributeID: 1
+      baseValue: 10
+      bonusForUpgrade: 1
+      maxUpgradesAmount: 10
+    - attributeID: 2
+      baseValue: 1
+      bonusForUpgrade: 0.5
+      maxUpgradesAmount: 10
