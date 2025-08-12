@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 756164343408478191}
   - component: {fileID: 6658523119201585888}
   - component: {fileID: 6467244237568373302}
+  - component: {fileID: 3452987347544795539}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -134,6 +135,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3452987347544795539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1387359196144223590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d834b9f2388cd664a943048356bb85e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: str_shoot
 --- !u!1 &5702293927883014693
 GameObject:
   m_ObjectHideFlags: 0

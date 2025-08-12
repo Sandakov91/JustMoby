@@ -6,12 +6,12 @@ using Zenject;
 
 public class Attributes
 {
-    private Dictionary<AttributeID, UpgradableAttribute> upgradableAttributes = new Dictionary<AttributeID, UpgradableAttribute>();
-    
+    public Dictionary<AttributeID, UpgradableAttribute> upgradableAttributes { get; private set; }
     public BaseAttributeSettings baseAttributeSettings { get; private set; }
     
     private int availableUpgradesAmount;
     public event Action OnAttirbutesChange;
+    public event Action OnReset;
     
     public int AvailableUpgradesAmount
     {
@@ -21,6 +21,7 @@ public class Attributes
 
     [Inject] public Attributes(UpgradableAttributeSettings _settings, BaseAttributeSettings _baseAttributeSettings)
     {
+        upgradableAttributes = new Dictionary<AttributeID, UpgradableAttribute>();
         _settings.settings.ForEach(a => upgradableAttributes.Add(a.attributeID, new UpgradableAttribute(a)));
         baseAttributeSettings = _baseAttributeSettings;
     }
@@ -44,6 +45,12 @@ public class Attributes
 
     public void OnAttirbutesUpdate()
     {
+        OnAttirbutesChange?.Invoke();
+    }
+    
+    public void OnProgressReset()
+    {
+        OnReset?.Invoke();
         OnAttirbutesChange?.Invoke();
     }
 }

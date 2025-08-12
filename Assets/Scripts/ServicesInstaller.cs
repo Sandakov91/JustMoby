@@ -18,5 +18,6 @@ public class ServicesInstaller : MonoInstaller
         Container.Bind<InputBase>().FromInstance(input).AsSingle();
 
         Container.Bind<Attributes>().AsSingle();
+        Container.Bind<LocalizationSystem>().AsSingle();
     }
 }

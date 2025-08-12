@@ -20,6 +20,7 @@ public class HealthBarUI : MyMono
     {
         baseHpBarLength = _rectTransform.sizeDelta.x;
         hpBarLengthPerUpgrade = baseHpBarLength / attributes.GetAttribute(AttributeID.Health).settings.baseValue;
+        UpdateHPBar();
         attributes.OnAttirbutesChange += UpdateHPBar;
     }
 

@@ -46,7 +46,7 @@ public class AttributeUpgraderWindowUI : MyMono
         attributeUpgraders.ForEach(a =>
         {
             a.UpgradeIndicatorHolder.ApplyPending();
-            a.SetUpgradeLevel(AvailableUpgradesAmount);
+            a.SetUpgradeLevel();
         });
         
         attributes.AvailableUpgradesAmount = AvailableUpgradesAmount;

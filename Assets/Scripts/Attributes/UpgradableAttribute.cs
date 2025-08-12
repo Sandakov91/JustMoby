@@ -5,11 +5,16 @@ using UnityEngine;
 public class UpgradableAttribute
 {
     public UpgradableAttributeSettings.Settings settings;
-    public float upgradesAmount;
-
+    public int upgradesAmount { get; private set; }
+    
     public UpgradableAttribute(UpgradableAttributeSettings.Settings _settings)
     {
         settings = _settings;
-        upgradesAmount = 0;
+    }
+    
+    public void SetUpgradesAmount(int amount)
+    {
+        upgradesAmount = amount;
+        PlayerPrefs.SetInt(settings.attributeID.ToString(), upgradesAmount);
     }
 }

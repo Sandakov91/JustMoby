@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8488321052555809951}
   - component: {fileID: 3943879843704738682}
+  - component: {fileID: 350129752070484585}
   - component: {fileID: 1233410997180150164}
   m_Layer: 5
   m_Name: AttributeName
@@ -45,6 +46,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3555130318872349126}
   m_CullTransparentMesh: 1
+--- !u!114 &350129752070484585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3555130318872349126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d834b9f2388cd664a943048356bb85e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: 
 --- !u!114 &1233410997180150164
 MonoBehaviour:
   m_ObjectHideFlags: 0

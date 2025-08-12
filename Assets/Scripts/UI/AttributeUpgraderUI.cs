@@ -9,13 +9,13 @@ using Zenject;
 public class AttributeUpgraderUI : MyMono
 {
     [SerializeField] private AttributeID attributeID;
-    [SerializeField] private TextMeshProUGUI attributeName;
     [SerializeField] private Button upgradeButton;
     [SerializeField] private UpgradeIndicatorHolderUI upgradeIndicatorHolder;
     
     private Attributes attributes;
 
     public UpgradeIndicatorHolderUI UpgradeIndicatorHolder => upgradeIndicatorHolder;
+    public AttributeID AttributeID => attributeID;
     
     [Inject]
     private void Init(Attributes _attributes)
@@ -27,16 +27,16 @@ public class AttributeUpgraderUI : MyMono
         upgradeButton.interactable = attributeUpgraderWindowUI.AvailableUpgradesAmount > 0 && !upgradeIndicatorHolder.IsFull;
     }
 
-    public void SetUpgradeLevel(int level)
+    public void SetUpgradeLevel()
     {
         UpgradableAttribute upgradableAttribute = attributes.GetAttribute(attributeID);
-        upgradableAttribute.upgradesAmount = upgradeIndicatorHolder.ActiveUpgradesAmount;
+        upgradableAttribute.SetUpgradesAmount(upgradeIndicatorHolder.ActiveUpgradesAmount);
     }
 
     public void CreateIndicators()
     {
         UpgradableAttribute upgradableAttribute = attributes.GetAttribute(attributeID);
-        attributeName.text = attributeID.ToString();
+        upgradeIndicatorHolder.SetActiveUpgradesAmount(upgradableAttribute.upgradesAmount);
         upgradeIndicatorHolder.CreateIndicators(upgradableAttribute.settings.maxUpgradesAmount);
         upgradeButton.onClick.AddListener(() => upgradeIndicatorHolder.AddPendingUpgrade());
         upgradeButton.onClick.AddListener(() => attributeUpgraderWindowUI.RemoveAvailableUpgradesAmount());
